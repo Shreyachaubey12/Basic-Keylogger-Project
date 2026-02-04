@@ -1,0 +1,38 @@
+#include <iostream>
+#include <fstream>
+#include <ctime>
+
+using namespace std;
+
+string getTime() {
+    time_t now = time(0);
+    return ctime(&now);
+}
+
+int main() {
+    ofstream file("keylog.txt", ios::app);
+
+    if (!file) {
+        cout << "Error opening file!" << endl;
+        return 1;
+    }
+
+    cout << "Type text (type STOP to end):" << endl;
+
+    string input;
+
+    while (true) {
+        cin >> input;
+
+        if (input == "STOP")
+            break;
+
+        file << "[" << getTime().substr(0,24) << "] " << input << endl;
+    }
+
+    file.close();
+
+    cout << "Saved to keylog.txt" << endl;
+
+    return 0;
+}
